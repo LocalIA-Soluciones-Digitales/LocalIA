@@ -8,18 +8,19 @@ import { FinalCta } from "@/components/sections/FinalCta";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { DEMO_PROJECTS, FEATURED_PROJECTS, MORE_PROJECTS, PROJECTS } from "@/data/projects";
 import { SITE } from "@/data/site";
-import { sectorsWithProjects } from "@/lib/portfolio";
+import { productionProjects, sectorsWithProjects } from "@/lib/portfolio";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Proyectos: webs, tiendas online y software a medida",
   description:
-    "Portfolio de LocalIA: proyectos reales en producción para hostelería, comercio, e-commerce, servicios técnicos y reformas. Webs, pedido en mesa, integración con básculas, paneles de gestión y más.",
+    "Portfolio de LocalIA: proyectos en producción y bases propias en desarrollo para hostelería, comercio, e-commerce, servicios técnicos y reformas. Webs, pedido en mesa, integración con básculas, paneles de gestión y más.",
   path: "/proyectos",
 });
 
 export default function ProyectosPage() {
   const sectors = sectorsWithProjects();
+  const production = productionProjects();
   return (
     <>
       <JsonLd
@@ -39,7 +40,7 @@ export default function ProyectosPage() {
         eyebrow="Portfolio"
         breadcrumbs={[{ name: "Proyectos", path: "/proyectos" }]}
         title={["No hablamos de posibilidades.", { text: "Las construimos.", className: "serif-accent text-gradient" }]}
-        intro={`${PROJECTS.length} proyectos en producción para ${sectors.length} sectores distintos. Cada uno resuelve un problema concreto de un negocio real.`}
+        intro={`${production.length} proyectos en producción y ${PROJECTS.length - production.length} bases propias en desarrollo, para ${sectors.length} sectores distintos. Cada uno resuelve un problema concreto.`}
       >
         <ul className="mt-12 flex flex-wrap gap-2" aria-label="Sectores">
           {sectors.map((s) => (

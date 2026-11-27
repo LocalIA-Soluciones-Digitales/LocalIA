@@ -95,7 +95,7 @@ export default async function CasePage({ params }: Params) {
               ["Sector", p.sector],
               ["Ubicación", p.location],
               ["Año", String(p.year)],
-              ["Estado", "En producción"],
+              ["Estado", p.status === "production" ? "En producción" : "En desarrollo"],
             ].map(([k, v]) => (
               <div key={k} className="flex justify-between gap-6 py-3.5">
                 <dt className="text-fog-500">{k}</dt>

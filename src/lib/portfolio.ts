@@ -15,12 +15,17 @@ function normalizeTech(t: string): string {
   return base;
 }
 
+/** Proyectos ya en producción con el cliente (excluye las bases propias en desarrollo). */
+export function productionProjects(): Project[] {
+  return PROJECTS.filter((p) => p.status === "production");
+}
+
 /** Cifras calculadas a partir del portfolio: nunca escritas a mano. */
 export function portfolioStats() {
   const technologies = new Set(PROJECTS.flatMap((p) => p.technologies.map(normalizeTech)));
   const locations = new Set(PROJECTS.map((p) => p.location));
   return {
-    projects: PROJECTS.length,
+    projects: productionProjects().length,
     sectors: sectorsWithProjects().length,
     technologies: technologies.size,
     locations: locations.size,

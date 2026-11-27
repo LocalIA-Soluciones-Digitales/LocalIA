@@ -21,6 +21,9 @@ export function ProjectCard({ project: p }: { project: Project }) {
                 <Play aria-hidden className="size-2.5 fill-current" /> Vídeo
               </span>
             )}
+            {p.status === "development" && (
+              <span className="rounded-full px-2 py-0.5 text-amber-300 ring-1 ring-inset ring-amber-300/30">En desarrollo</span>
+            )}
           </p>
           <h3 className="mt-2 text-2xl font-medium tracking-[-0.035em] text-white md:text-[1.7rem]">{p.name}</h3>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-fog-400">{p.tagline}</p>

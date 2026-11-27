@@ -46,7 +46,7 @@
       "text": "Básculas conectadas · Precios al día · Compras por foto · Stock automático · Tienda y reservas · Portal hostelería · Avisos al móvil · Previsiones"
     }
   ],
-  "palomita-bar": [
+  "plataforma-hosteleria": [
     {
       "start": 0,
       "title": "Escanean. Piden. Pagan.",
@@ -54,8 +54,8 @@
     },
     {
       "start": 4.21,
-      "title": "Caso real: Palomita Bar",
-      "text": "Coctelería y picoteo. Web propia y una plataforma de pedido en mesa con cocina y barra en tiempo real."
+      "title": "Base propia, en desarrollo",
+      "text": "Hostelería: web propia y una plataforma de pedido en mesa con cocina y barra en tiempo real."
     },
     {
       "start": 10.48,
@@ -177,7 +177,7 @@
       "text": "Diagnóstico guiado · Aviso por WhatsApp · Copia por email · SEO local · Datos estructurados · Medición"
     }
   ],
-  "reformas-integrales-martin": [
+  "reformas-integrales": [
     {
       "start": 0,
       "title": "¿Cuánto cuesta mi reforma?",
@@ -185,7 +185,7 @@
     },
     {
       "start": 4.64,
-      "title": "Caso real: Reformas Integrales Martín",
+      "title": "Base propia, en desarrollo",
       "text": "Reformas integrales en Bizkaia. Web con proyectos antes/después, calculadora de presupuesto y base preparada para IA."
     },
     {

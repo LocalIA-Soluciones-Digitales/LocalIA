@@ -16,11 +16,11 @@ const PRINCIPLES = [
     title: "Plataformas, no solo webs.",
     text: (
       <>
-        La plataforma de hostelería que creamos para{" "}
-        <Link href="/proyectos/palomita-bar" className="text-fog-100 underline underline-offset-4 hover:text-white">
-          Palomita Bar
+        La{" "}
+        <Link href="/proyectos/plataforma-hosteleria" className="text-fog-100 underline underline-offset-4 hover:text-white">
+          plataforma de hostelería
         </Link>{" "}
-        es hoy también la base de{" "}
+        que desarrollamos como base propia es hoy también la de{" "}
         <Link href="/proyectos/restaurante-la-ofi" className="text-fog-100 underline underline-offset-4 hover:text-white">
           Restaurante La Ofi
         </Link>

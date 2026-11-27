@@ -5,7 +5,8 @@ import { prettyUrl } from "@/lib/utils";
 
 /** Franja de confianza: webs reales en producción desfilando en bucle. */
 export function ProofStrip() {
-  const items = [...PROJECTS, ...PROJECTS];
+  const production = PROJECTS.filter((p) => p.status === "production");
+  const items = [...production, ...production];
 
   return (
     <section aria-label="Proyectos en producción" className="relative border-y border-white/[0.06] bg-ink-950 py-10 md:py-14">
@@ -22,8 +23,8 @@ export function ProofStrip() {
       <div className="group relative mask-fade-x overflow-hidden">
         <ul className="flex w-max animate-marquee gap-5 group-hover:[animation-play-state:paused] md:gap-7">
           {items.map((p, i) => (
-            <li key={`${p.slug}-${i}`} aria-hidden={i >= PROJECTS.length || undefined} className="w-[250px] shrink-0 md:w-[360px]">
-              <Link href={`/proyectos/${p.slug}`} tabIndex={i >= PROJECTS.length ? -1 : undefined} className="group/card block">
+            <li key={`${p.slug}-${i}`} aria-hidden={i >= production.length || undefined} className="w-[250px] shrink-0 md:w-[360px]">
+              <Link href={`/proyectos/${p.slug}`} tabIndex={i >= production.length ? -1 : undefined} className="group/card block">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-lg ring-1 ring-white/10 transition duration-500 group-hover/card:ring-white/25">
                   <Image
                     src={p.coverImage.src}

@@ -87,58 +87,6 @@
     "width": 1280,
     "height": 800
   },
-  "/projects/palomita-bar/demo-thumb.jpg": {
-    "width": 640,
-    "height": 360
-  },
-  "/projects/palomita-bar/demo.jpg": {
-    "width": 1920,
-    "height": 1080
-  },
-  "/projects/palomita-bar/desktop-carta.jpg": {
-    "width": 1440,
-    "height": 900
-  },
-  "/projects/palomita-bar/desktop-cocteleria.jpg": {
-    "width": 1440,
-    "height": 900
-  },
-  "/projects/palomita-bar/desktop-full.webp": {
-    "width": 1280,
-    "height": 4152
-  },
-  "/projects/palomita-bar/desktop-home.jpg": {
-    "width": 1440,
-    "height": 900
-  },
-  "/projects/palomita-bar/desktop-pedir.jpg": {
-    "width": 1440,
-    "height": 900
-  },
-  "/projects/palomita-bar/desktop-reservar.jpg": {
-    "width": 1440,
-    "height": 900
-  },
-  "/projects/palomita-bar/mobile-carta.jpg": {
-    "width": 780,
-    "height": 1328
-  },
-  "/projects/palomita-bar/mobile-cocteleria.jpg": {
-    "width": 780,
-    "height": 1328
-  },
-  "/projects/palomita-bar/mobile-full.webp": {
-    "width": 585,
-    "height": 7800
-  },
-  "/projects/palomita-bar/mobile-home.jpg": {
-    "width": 780,
-    "height": 1328
-  },
-  "/projects/palomita-bar/scroll-poster.jpg": {
-    "width": 1280,
-    "height": 800
-  },
   "/projects/pescados-mariscos-arrantza/demo-thumb.jpg": {
     "width": 640,
     "height": 360
@@ -187,51 +135,103 @@
     "width": 1280,
     "height": 800
   },
-  "/projects/reformas-integrales-martin/demo-thumb.jpg": {
+  "/projects/plataforma-hosteleria/demo-thumb.jpg": {
     "width": 640,
     "height": 360
   },
-  "/projects/reformas-integrales-martin/demo.jpg": {
+  "/projects/plataforma-hosteleria/demo.jpg": {
     "width": 1920,
     "height": 1080
   },
-  "/projects/reformas-integrales-martin/desktop-contacto.jpg": {
+  "/projects/plataforma-hosteleria/desktop-carta.jpg": {
     "width": 1440,
     "height": 900
   },
-  "/projects/reformas-integrales-martin/desktop-full.webp": {
+  "/projects/plataforma-hosteleria/desktop-cocteleria.jpg": {
+    "width": 1440,
+    "height": 900
+  },
+  "/projects/plataforma-hosteleria/desktop-full.webp": {
     "width": 1280,
-    "height": 6400
+    "height": 4152
   },
-  "/projects/reformas-integrales-martin/desktop-home.jpg": {
+  "/projects/plataforma-hosteleria/desktop-home.jpg": {
     "width": 1440,
     "height": 900
   },
-  "/projects/reformas-integrales-martin/desktop-proyectos.jpg": {
+  "/projects/plataforma-hosteleria/desktop-pedir.jpg": {
     "width": 1440,
     "height": 900
   },
-  "/projects/reformas-integrales-martin/desktop-servicios.jpg": {
+  "/projects/plataforma-hosteleria/desktop-reservar.jpg": {
     "width": 1440,
     "height": 900
   },
-  "/projects/reformas-integrales-martin/mobile-contacto.jpg": {
+  "/projects/plataforma-hosteleria/mobile-carta.jpg": {
     "width": 780,
     "height": 1328
   },
-  "/projects/reformas-integrales-martin/mobile-full.webp": {
+  "/projects/plataforma-hosteleria/mobile-cocteleria.jpg": {
+    "width": 780,
+    "height": 1328
+  },
+  "/projects/plataforma-hosteleria/mobile-full.webp": {
     "width": 585,
     "height": 7800
   },
-  "/projects/reformas-integrales-martin/mobile-home.jpg": {
+  "/projects/plataforma-hosteleria/mobile-home.jpg": {
     "width": 780,
     "height": 1328
   },
-  "/projects/reformas-integrales-martin/mobile-proyectos.jpg": {
+  "/projects/plataforma-hosteleria/scroll-poster.jpg": {
+    "width": 1280,
+    "height": 800
+  },
+  "/projects/reformas-integrales/demo-thumb.jpg": {
+    "width": 640,
+    "height": 360
+  },
+  "/projects/reformas-integrales/demo.jpg": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/projects/reformas-integrales/desktop-contacto.jpg": {
+    "width": 1440,
+    "height": 900
+  },
+  "/projects/reformas-integrales/desktop-full.webp": {
+    "width": 1280,
+    "height": 6400
+  },
+  "/projects/reformas-integrales/desktop-home.jpg": {
+    "width": 1440,
+    "height": 900
+  },
+  "/projects/reformas-integrales/desktop-proyectos.jpg": {
+    "width": 1440,
+    "height": 900
+  },
+  "/projects/reformas-integrales/desktop-servicios.jpg": {
+    "width": 1440,
+    "height": 900
+  },
+  "/projects/reformas-integrales/mobile-contacto.jpg": {
     "width": 780,
     "height": 1328
   },
-  "/projects/reformas-integrales-martin/scroll-poster.jpg": {
+  "/projects/reformas-integrales/mobile-full.webp": {
+    "width": 585,
+    "height": 7800
+  },
+  "/projects/reformas-integrales/mobile-home.jpg": {
+    "width": 780,
+    "height": 1328
+  },
+  "/projects/reformas-integrales/mobile-proyectos.jpg": {
+    "width": 780,
+    "height": 1328
+  },
+  "/projects/reformas-integrales/scroll-poster.jpg": {
     "width": 1280,
     "height": 800
   },

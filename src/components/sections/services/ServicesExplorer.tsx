@@ -163,8 +163,8 @@ function ServiceDetail({ service, proofs }: { service: Service; proofs: ServiceP
         ) : (
           <p className="text-sm leading-relaxed text-fog-500">
             Punto de partida real:{" "}
-            <Link href="/proyectos/reformas-integrales-martin" className="text-fog-300 underline underline-offset-4 hover:text-white">
-              Reformas Integrales Martín
+            <Link href="/proyectos/reformas-integrales" className="text-fog-300 underline underline-offset-4 hover:text-white">
+              nuestra base de reformas
             </Link>{" "}
             ya tiene una arquitectura de agentes preparada para conectar un modelo de IA.
           </p>

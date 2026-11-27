@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { FEATURED_PROJECTS, PROJECTS, getAdjacentProjects } from "@/data/projects";
 import { SERVICES } from "@/data/services";
 import { buildShowreel } from "@/lib/showreel";
-import { portfolioStats, sectorsWithProjects } from "@/lib/portfolio";
+import { portfolioStats, productionProjects, sectorsWithProjects } from "@/lib/portfolio";
 
 const publicFile = (src: string) => path.join(process.cwd(), "public", src);
 
@@ -74,7 +74,11 @@ describe("portfolio", () => {
 
   it("solo muestra sectores con proyectos y cifras derivadas de los datos", () => {
     for (const s of sectorsWithProjects()) expect(s.projects.length).toBeGreaterThan(0);
-    expect(portfolioStats().projects).toBe(PROJECTS.length);
+    expect(portfolioStats().projects).toBe(productionProjects().length);
+  });
+
+  it("no expone URL de producción para proyectos en desarrollo", () => {
+    for (const p of PROJECTS) if (p.status === "development") expect(p.productionUrl).toBeUndefined();
   });
 
   it("el showreel incluye piezas de todos los proyectos sin duplicados", () => {

@@ -77,6 +77,8 @@ interface ProjectInput {
   highlights: string[];
   services: ServiceKey[];
   technologies: string[];
+  /** "production": en producción con el cliente. "development": base propia, aún sin confirmar con el cliente final. */
+  status: "production" | "development";
   productionUrl?: string;
   /** Solo referencia interna: no se muestra en la web. */
   repositoryUrl?: string;
@@ -181,6 +183,7 @@ export const PROJECTS: Project[] = [
       "Cloudflare Turnstile",
       "Vitest",
     ],
+    status: "production",
     productionUrl: "https://pescaderiaarrantza.com",
     repositoryUrl: "https://github.com/LocalIA-Soluciones-Digitales/Pescados-Mariscos-Arrantza",
     featured: true,
@@ -197,18 +200,18 @@ export const PROJECTS: Project[] = [
   }),
 
   defineProject({
-    slug: "palomita-bar",
-    name: "Palomita Bar",
-    client: "Coctelería y picoteo",
+    slug: "plataforma-hosteleria",
+    name: "Plataforma de hostelería",
+    client: "Proyecto propio, en desarrollo",
     sector: "Hostelería",
     sectorKey: "hosteleria",
-    location: "Barakaldo, Bizkaia",
+    location: "Bizkaia",
     year: 2026,
     tagline: "Pedido en mesa, cocina en tiempo real y cuenta dividida.",
     shortDescription:
       "Web y plataforma de pedido en mesa: el cliente pide desde el QR, cocina y barra lo reciben al instante y cada comensal puede pagar su parte.",
     longDescription:
-      "Para Palomita Bar desarrollamos mucho más que una web: una plataforma de hostelería completa. La carta es el punto de entrada del pedido en mesa, y detrás hay tableros de cocina y barra en tiempo real, plano de salón, reservas, fidelización e impresión automática de comandas.",
+      "La desarrollamos como base propia de hostelería, más allá de una web: una plataforma completa. La carta es el punto de entrada del pedido en mesa, y detrás hay tableros de cocina y barra en tiempo real, plano de salón, reservas, fidelización e impresión automática de comandas.",
     challenge: [
       "Un bar de cócteles con carta amplia necesita que el cliente pueda pedir sin esperar, que cocina y barra reciban cada pedido al instante y que el salón no pierda el control de las mesas.",
       "En grupos, además, la cuenta compartida es un problema clásico: quién ha pedido qué y cómo paga cada uno.",
@@ -228,8 +231,8 @@ export const PROJECTS: Project[] = [
       { title: "Plataforma multi-negocio", description: "Construida sobre una base de datos compartida y aislada por negocio, reutilizable por otros locales." },
     ],
     result: [
-      "En producción en palomita-bar.vercel.app.",
-      "La plataforma se diseñó para reutilizarse: sobre la misma base construimos después Restaurante La Ofi, con sus datos en un esquema propio.",
+      "En desarrollo: todavía no la hemos publicado como caso con nombre propio, a la espera de confirmarlo con un negocio real.",
+      "La plataforma se diseñó para reutilizarse: sobre esta misma base construimos después Restaurante La Ofi, con sus datos en un esquema propio.",
     ],
     highlights: ["Pedido en mesa con QR", "Cocina y barra en tiempo real", "Pago por comensal"],
     services: ["web", "reservas", "crm", "automatizacion", "integraciones", "a-medida"],
@@ -245,9 +248,8 @@ export const PROJECTS: Project[] = [
       "Node.js",
       "Vercel",
     ],
-    productionUrl: "https://palomita-bar.vercel.app",
-    repositoryUrl: "https://github.com/LocalIA-Soluciones-Digitales/Palomita-Bar",
-    featured: true,
+    status: "development",
+    featured: false,
     theme: { accent: "#f26bc9", surface: "#130a1a" },
     hasVideo: true,
     demoSeconds: 62,
@@ -294,7 +296,7 @@ export const PROJECTS: Project[] = [
     ],
     result: [
       "En producción en laofiparke.com.",
-      "Construida sobre la base de hostelería de Palomita Bar, con todos sus datos en un esquema propio y aislado del resto de negocios.",
+      "Construida sobre nuestra propia base de hostelería, con todos sus datos en un esquema propio y aislado del resto de negocios.",
     ],
     highlights: ["Menú del día desde el panel", "Eventos con lista de apuntados", "Presupuestos de grupos por WhatsApp"],
     services: ["web", "reservas", "crm", "automatizacion", "integraciones", "a-medida"],
@@ -313,6 +315,7 @@ export const PROJECTS: Project[] = [
       "PGlite",
       "Vercel",
     ],
+    status: "production",
     productionUrl: "https://www.laofiparke.com",
     repositoryUrl: "https://github.com/LocalIA-Soluciones-Digitales/Restaurante-La-Ofi",
     featured: true,
@@ -381,6 +384,7 @@ export const PROJECTS: Project[] = [
       "Vitest",
       "Docker",
     ],
+    status: "production",
     productionUrl: "https://electricbarakaldo.com",
     repositoryUrl: "https://github.com/LocalIA-Soluciones-Digitales/Electric-Instalaciones-Electricas",
     featured: true,
@@ -443,6 +447,7 @@ export const PROJECTS: Project[] = [
       "Stripe",
       "Web Push",
     ],
+    status: "production",
     productionUrl: "https://www.nutriyuly.com",
     repositoryUrl: "https://github.com/LocalIA-Soluciones-Digitales/amway-premium",
     featured: true,
@@ -459,12 +464,12 @@ export const PROJECTS: Project[] = [
   }),
 
   defineProject({
-    slug: "reformas-integrales-martin",
-    name: "Reformas Integrales Martín",
-    client: "Empresa de reformas integrales",
+    slug: "reformas-integrales",
+    name: "Reformas integrales",
+    client: "Proyecto propio, en desarrollo",
     sector: "Construcción y reformas",
     sectorKey: "reformas",
-    location: "Barakaldo, Bizkaia",
+    location: "Bizkaia",
     year: 2026,
     tagline: "Web corporativa con calculadora de presupuesto y base preparada para IA.",
     shortDescription:
@@ -487,7 +492,7 @@ export const PROJECTS: Project[] = [
       { title: "Conversión móvil", description: "Barra de contacto fija en móvil y acceso directo a WhatsApp." },
     ],
     result: [
-      "En producción en reformas-integrales-martin.vercel.app.",
+      "En desarrollo, como base propia para futuros clientes de reformas: aún sin confirmar con un negocio real.",
       "La web ya tiene definidos los puntos de integración para IA: conectar un modelo es un cambio interno en cada agente, no un rediseño.",
     ],
     highlights: ["Calculadora de presupuesto", "Antes/después interactivo", "Agentes preparados para IA"],
@@ -502,8 +507,7 @@ export const PROJECTS: Project[] = [
       "Radix UI",
       "Zod",
     ],
-    productionUrl: "https://reformas-integrales-martin.vercel.app",
-    repositoryUrl: "https://github.com/LocalIA-Soluciones-Digitales/Reformas-Integrales-Martin",
+    status: "development",
     featured: false,
     theme: { accent: "#f07a36", surface: "#120c08" },
     hasVideo: true,

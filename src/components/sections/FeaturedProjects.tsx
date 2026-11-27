@@ -4,9 +4,16 @@ import { Reveal } from "@/components/animations/Reveal";
 import { Button } from "@/components/ui/Button";
 import { ProjectShowcase } from "@/components/projects/ProjectShowcase";
 import { ProjectCard } from "@/components/projects/ProjectCard";
-import { FEATURED_PROJECTS, MORE_PROJECTS } from "@/data/projects";
+import { FEATURED_PROJECTS, MORE_PROJECTS, PROJECTS } from "@/data/projects";
 
-export function FeaturedProjects({ index = "02" }: { index?: string }) {
+/**
+ * `limit`: para la home, muestra solo los primeros N casos destacados y
+ * enlaza al resto en /proyectos en vez de repetir el portfolio completo.
+ */
+export function FeaturedProjects({ index = "02", limit }: { index?: string; limit?: number }) {
+  const shown = limit ? FEATURED_PROJECTS.slice(0, limit) : FEATURED_PROJECTS;
+  const remaining = PROJECTS.length - shown.length;
+
   return (
     <section id="proyectos" aria-labelledby="proyectos-title" className="relative overflow-x-clip pt-24 md:pt-36">
       <div className="container-x">
@@ -30,27 +37,40 @@ export function FeaturedProjects({ index = "02" }: { index?: string }) {
       </div>
 
       <div className="mt-8 md:mt-12">
-        {FEATURED_PROJECTS.map((p, i) => (
-          <ProjectShowcase key={p.slug} project={p} index={i} total={FEATURED_PROJECTS.length} />
+        {shown.map((p, i) => (
+          <ProjectShowcase key={p.slug} project={p} index={i} total={shown.length} />
         ))}
       </div>
 
-      {MORE_PROJECTS.length > 0 && (
-        <div className="container-x border-t border-white/[0.07] pb-8 pt-20 md:pt-28">
-          <div className="flex items-end justify-between gap-6">
-            <h3 className="text-[1.9rem] font-medium tracking-[-0.04em] md:text-[2.6rem]">Más proyectos</h3>
-            <Button href="/proyectos" variant="ghost" className="hidden sm:inline-flex">
-              Ver todo el portfolio
-            </Button>
+      {limit ? (
+        remaining > 0 && (
+          <div className="container-x border-t border-white/[0.07] pb-8 pt-16 md:pt-20">
+            <div className="flex items-center justify-between gap-6">
+              <p className="text-base text-fog-400">Y {remaining} proyecto{remaining === 1 ? "" : "s"} más en el portfolio.</p>
+              <Button href="/proyectos" variant="ghost">
+                Ver todo el portfolio
+              </Button>
+            </div>
           </div>
-          <div className="mt-12 grid gap-14 md:grid-cols-2 md:gap-10">
-            {MORE_PROJECTS.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 0.1}>
-                <ProjectCard project={p} />
-              </Reveal>
-            ))}
+        )
+      ) : (
+        MORE_PROJECTS.length > 0 && (
+          <div className="container-x border-t border-white/[0.07] pb-8 pt-20 md:pt-28">
+            <div className="flex items-end justify-between gap-6">
+              <h3 className="text-[1.9rem] font-medium tracking-[-0.04em] md:text-[2.6rem]">Más proyectos</h3>
+              <Button href="/proyectos" variant="ghost" className="hidden sm:inline-flex">
+                Ver todo el portfolio
+              </Button>
+            </div>
+            <div className="mt-12 grid gap-14 md:grid-cols-2 md:gap-10">
+              {MORE_PROJECTS.map((p, i) => (
+                <Reveal key={p.slug} delay={i * 0.1}>
+                  <ProjectCard project={p} />
+                </Reveal>
+              ))}
+            </div>
           </div>
-        </div>
+        )
       )}
     </section>
   );
