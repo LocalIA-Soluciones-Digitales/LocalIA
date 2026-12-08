@@ -114,10 +114,8 @@ export function ProjectShowcase({ project: p, index, total, headingLevel: Headin
             </span>
             <span aria-hidden className="h-px w-6 bg-white/15" />
             <span className="uppercase tracking-[0.14em]">{p.sector}</span>
-            {p.status === "development" && (
-              <span className="rounded-full px-2 py-0.5 text-[0.65rem] uppercase tracking-[0.1em] text-amber-300 ring-1 ring-inset ring-amber-300/30">
-                En desarrollo
-              </span>
+            {p.status === "demo" && (
+              <span className="rounded-full bg-fog-50 px-2 py-0.5 text-[0.65rem] uppercase tracking-[0.1em] text-ink-950">Demo</span>
             )}
           </div>
           <Heading id={`p-${p.slug}`} className="mt-5 text-[2.1rem] font-medium leading-[1.02] tracking-[-0.045em] text-white md:text-[2.8rem]">

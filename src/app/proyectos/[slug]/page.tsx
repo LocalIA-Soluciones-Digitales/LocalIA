@@ -11,7 +11,7 @@ import { CaseDevices } from "@/components/projects/case/CaseDevices";
 import { Reveal } from "@/components/animations/Reveal";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { PROJECTS, getAdjacentProjects, getProject, type Project } from "@/data/projects";
+import { PROJECTS, getAdjacentProjects, getProject, isDemoProject, type Project } from "@/data/projects";
 import { SERVICE_LABELS } from "@/data/services";
 import { buildMetadata, demoVideoSchema, projectSchema } from "@/lib/seo";
 import { cn, prettyUrl } from "@/lib/utils";
@@ -30,7 +30,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!p) return {};
   return buildMetadata({
     title: p.name,
-    description: `${p.shortDescription} Caso de estudio de LocalIA · ${p.sector}, ${p.location}.`,
+    description: isDemoProject(p)
+      ? `${p.shortDescription} Proyecto demo de LocalIA · ${p.sector}.`
+      : `${p.shortDescription} Caso de estudio de LocalIA · ${p.sector}, ${p.location}.`,
     path: `/proyectos/${p.slug}`,
   });
 }
@@ -41,6 +43,7 @@ export default async function CasePage({ params }: Params) {
   if (!p) notFound();
   const { prev, next } = getAdjacentProjects(p.slug);
   const domain = p.productionUrl ? prettyUrl(p.productionUrl) : undefined;
+  const isDemo = isDemoProject(p);
 
   return (
     <article style={{ ["--accent" as string]: p.theme.accent }}>
@@ -54,7 +57,18 @@ export default async function CasePage({ params }: Params) {
           { name: p.name, path: `/proyectos/${p.slug}` },
         ]}
         title={[p.name]}
-        intro={<p className="serif-accent text-[1.6rem] leading-snug text-fog-100 md:text-[2rem]">{p.tagline}</p>}
+        intro={
+          <>
+            <p className="serif-accent text-[1.6rem] leading-snug text-fog-100 md:text-[2rem]">{p.tagline}</p>
+            {isDemo && (
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-fog-400">
+                <span className="mr-2 rounded-full bg-fog-50 px-2 py-0.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-950">Demo</span>
+                Proyecto de demostración: una web completa y funcional con marca y datos de ejemplo, para enseñar cómo
+                sería la solución en este tipo de negocio.
+              </p>
+            )}
+          </>
+        }
       >
         <div className="fade-up mt-10 flex flex-wrap items-center gap-x-6 gap-y-4" style={{ animationDelay: "600ms" }}>
           <ul className="flex flex-wrap gap-2" aria-label="Servicios">
@@ -91,11 +105,11 @@ export default async function CasePage({ params }: Params) {
         <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.1}>
           <dl className="divide-y divide-white/[0.07] border-y border-white/[0.07] text-sm">
             {[
-              ["Cliente", p.client],
+              [isDemo ? "Para" : "Cliente", p.client],
               ["Sector", p.sector],
-              ["Ubicación", p.location],
+              ...(isDemo ? [] : [["Ubicación", p.location]]),
               ["Año", String(p.year)],
-              ["Estado", p.status === "production" ? "En producción" : "En desarrollo"],
+              ["Estado", isDemo ? "Demo funcional" : "En producción"],
             ].map(([k, v]) => (
               <div key={k} className="flex justify-between gap-6 py-3.5">
                 <dt className="text-fog-500">{k}</dt>
@@ -104,7 +118,7 @@ export default async function CasePage({ params }: Params) {
             ))}
             {p.productionUrl && (
               <div className="flex justify-between gap-6 py-3.5">
-                <dt className="text-fog-500">Web</dt>
+                <dt className="text-fog-500">{isDemo ? "Demo" : "Web"}</dt>
                 <dd>
                   <a href={p.productionUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-fog-100 underline-offset-4 hover:underline">
                     {domain} <ArrowUpRight aria-hidden className="size-3.5" />
@@ -179,7 +193,7 @@ export default async function CasePage({ params }: Params) {
           <div className="lg:col-span-5">
             <SectionLabel id="tecnologia" index="04" label="Tecnología" accent={p.theme.accent} title="El stack del proyecto." />
             <p className="mt-6 max-w-md text-sm leading-relaxed text-fog-400">
-              Extraído del propio proyecto: dependencias, configuración y servicios que usa en producción.
+              Extraído del propio proyecto: dependencias, configuración y servicios que usa{isDemo ? "." : " en producción."}
             </p>
           </div>
           <Reveal className="lg:col-span-7" delay={0.1}>
@@ -198,7 +212,7 @@ export default async function CasePage({ params }: Params) {
       {p.gallery.length > 0 && (
         <section aria-labelledby="galeria" className="border-t border-white/[0.06] py-24 md:py-32">
           <div className="container-x">
-            <SectionLabel id="galeria" index="05" label="Galería" accent={p.theme.accent} title="Interfaces reales." />
+            <SectionLabel id="galeria" index="05" label="Galería" accent={p.theme.accent} title={isDemo ? "Interfaces de la demo." : "Interfaces reales."} />
             <Gallery project={p} />
           </div>
         </section>
@@ -208,7 +222,7 @@ export default async function CasePage({ params }: Params) {
       <section aria-labelledby="resultado" className="container-x border-t border-white/[0.06] py-24 md:py-32">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionLabel id="resultado" index="06" label="Resultado" accent={p.theme.accent} title="Qué se consiguió." />
+            <SectionLabel id="resultado" index="06" label="Resultado" accent={p.theme.accent} title={isDemo ? "Qué demuestra." : "Qué se consiguió."} />
           </div>
           <ul className="space-y-6 lg:col-span-7">
             {p.result.map((r, i) => (
@@ -236,7 +250,7 @@ export default async function CasePage({ params }: Params) {
             </Button>
             {p.productionUrl && (
               <Button href={p.productionUrl} external variant="secondary" size="lg">
-                Visitar proyecto
+                {isDemo ? "Abrir la demo" : "Visitar proyecto"}
               </Button>
             )}
           </div>

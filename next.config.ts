@@ -18,6 +18,16 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
+  // Slugs antiguos (enlaces ya compartidos o indexados) → slugs actuales.
+  async redirects() {
+    return [
+      ["palomita-bar", "demo-bar-de-cocteles"],
+      ["reformas-integrales-martin", "demo-reformas-integrales"],
+      ["amway-barakaldo", "nutri-yuly"],
+      ["plataforma-hosteleria", "demo-bar-de-cocteles"],
+      ["reformas-integrales", "demo-reformas-integrales"],
+    ].map(([from, to]) => ({ source: `/proyectos/${from}`, destination: `/proyectos/${to}`, permanent: true }));
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

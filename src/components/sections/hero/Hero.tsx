@@ -1,6 +1,6 @@
 import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/Button";
-import { PROJECTS } from "@/data/projects";
+import { LIVE_PROJECTS } from "@/data/projects";
 import { HeroEvents } from "@/components/sections/hero/HeroEvents";
 import { cn } from "@/lib/utils";
 
@@ -106,7 +106,7 @@ export function Hero() {
           </ul>
           <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-fog-400">
             <span aria-hidden className="size-1.5 animate-pulse-dot rounded-full bg-emerald-400" />
-            {PROJECTS.length} proyectos en producción
+            {LIVE_PROJECTS.length} proyectos en producción
           </p>
         </div>
       </div>

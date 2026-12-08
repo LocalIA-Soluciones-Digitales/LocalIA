@@ -4,13 +4,13 @@ import { Reveal } from "@/components/animations/Reveal";
 import { PipelineViz } from "@/components/sections/automation/PipelineViz";
 import { AutomationShowcase, type ShowcaseAutomation } from "@/components/sections/automation/AutomationShowcase";
 import { REAL_AUTOMATIONS } from "@/data/automations";
-import { getProject } from "@/data/projects";
+import { getProject, isDemoProject } from "@/data/projects";
 import { prettyUrl } from "@/lib/utils";
 
 export function AutomationSection({ index = "04" }: { index?: string }) {
   const items: ShowcaseAutomation[] = REAL_AUTOMATIONS.flatMap((a) => {
     const p = getProject(a.slug);
-    return p ? [{ ...a, name: p.name, accent: p.theme.accent, url: p.productionUrl ? prettyUrl(p.productionUrl) : undefined }] : [];
+    return p ? [{ ...a, name: isDemoProject(p) ? `${p.name} (demo)` : p.name, accent: p.theme.accent, url: p.productionUrl ? prettyUrl(p.productionUrl) : undefined }] : [];
   });
 
   return (
@@ -44,9 +44,9 @@ export function AutomationSection({ index = "04" }: { index?: string }) {
         <div className="mt-20 md:mt-28">
           <Reveal className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <h3 className="text-[1.6rem] font-medium leading-tight tracking-[-0.035em] text-white md:text-[2rem]">
-              Ya funciona en <span className="serif-accent text-fog-300">negocios reales.</span>
+              Ya funciona en <span className="serif-accent text-fog-300">nuestros proyectos.</span>
             </h3>
-            <p className="max-w-sm text-sm text-fog-500">Cada flujo, tal y como corre en producción.</p>
+            <p className="max-w-sm text-sm text-fog-500">Cada flujo, tal y como corre en producción o en su demo.</p>
           </Reveal>
           <Reveal>
             <AutomationShowcase items={items} />

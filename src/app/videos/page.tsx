@@ -8,7 +8,7 @@ import { buildMetadata, demoVideoSchema } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Vídeos: así funcionan nuestros proyectos por dentro",
   description:
-    "Demostraciones en vídeo de los proyectos de LocalIA: paneles de gestión, pedidos en mesa, integración con básculas, avisos automáticos y más, en negocios reales.",
+    "Demostraciones en vídeo de los proyectos de LocalIA: paneles de gestión, pedidos en mesa, integración con básculas, avisos automáticos y más, en negocios reales y demos por sector.",
   path: "/videos",
 });
 

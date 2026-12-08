@@ -77,8 +77,12 @@ interface ProjectInput {
   highlights: string[];
   services: ServiceKey[];
   technologies: string[];
-  /** "production": en producción con el cliente. "development": base propia, aún sin confirmar con el cliente final. */
-  status: "production" | "development";
+  /**
+   * "production": cliente real con la solución en producción.
+   * "demo": web completa y funcional con marca y datos genéricos, para enseñar
+   * cómo sería la solución en ese tipo de negocio. Nunca se presenta como cliente.
+   */
+  status: "production" | "demo";
   productionUrl?: string;
   /** Solo referencia interna: no se muestra en la web. */
   repositoryUrl?: string;
@@ -200,70 +204,6 @@ export const PROJECTS: Project[] = [
   }),
 
   defineProject({
-    slug: "plataforma-hosteleria",
-    name: "Plataforma de hostelería",
-    client: "Proyecto propio, en desarrollo",
-    sector: "Hostelería",
-    sectorKey: "hosteleria",
-    location: "Bizkaia",
-    year: 2026,
-    tagline: "Pedido en mesa, cocina en tiempo real y cuenta dividida.",
-    shortDescription:
-      "Web y plataforma de pedido en mesa: el cliente pide desde el QR, cocina y barra lo reciben al instante y cada comensal puede pagar su parte.",
-    longDescription:
-      "La desarrollamos como base propia de hostelería, más allá de una web: una plataforma completa. La carta es el punto de entrada del pedido en mesa, y detrás hay tableros de cocina y barra en tiempo real, plano de salón, reservas, fidelización e impresión automática de comandas.",
-    challenge: [
-      "Un bar de cócteles con carta amplia necesita que el cliente pueda pedir sin esperar, que cocina y barra reciban cada pedido al instante y que el salón no pierda el control de las mesas.",
-      "En grupos, además, la cuenta compartida es un problema clásico: quién ha pedido qué y cómo paga cada uno.",
-    ],
-    solution: [
-      "Una web pública con identidad oscura propia y una carta que funciona como punto de pedido: cada mesa tiene su QR y el cliente elige si pide con su grupo o por separado, con reparto de cuenta y pago individual.",
-      "En el local, un panel con tableros de cocina y barra que avanzan cada pedido por estación, plano de salón interactivo e impresión automática de comandas en la impresora térmica de cocina.",
-    ],
-    features: [
-      { title: "Pedido en mesa con QR", description: "Carta navegable por categorías con carrito integrado. Cada mesa tiene su propio código." },
-      { title: "Juntos o por separado", description: "El grupo decide si hace un único pedido o si cada comensal pide y paga lo suyo con Stripe." },
-      { title: "Cocina y barra en tiempo real", description: "Cada estación acepta y prepara solo lo suyo. Un pedido mixto no está listo hasta que ambas terminan." },
-      { title: "Impresión de comandas", description: "Servicio propio que envía las comandas a la impresora térmica de cocina sin depender del navegador." },
-      { title: "Plano de salón", description: "Vista interactiva de las mesas con su estado para gestionar el servicio desde la barra." },
-      { title: "Reservas y fidelización", description: "Reservas online, programa de fidelización con premios y gestión de reseñas." },
-      { title: "Informes y ventas", description: "Resumen de ventas, clientes, visitas y registro de errores para el administrador." },
-      { title: "Plataforma multi-negocio", description: "Construida sobre una base de datos compartida y aislada por negocio, reutilizable por otros locales." },
-    ],
-    result: [
-      "En desarrollo: todavía no la hemos publicado como caso con nombre propio, a la espera de confirmarlo con un negocio real.",
-      "La plataforma se diseñó para reutilizarse: sobre esta misma base construimos después Restaurante La Ofi, con sus datos en un esquema propio.",
-    ],
-    highlights: ["Pedido en mesa con QR", "Cocina y barra en tiempo real", "Pago por comensal"],
-    services: ["web", "reservas", "crm", "automatizacion", "integraciones", "a-medida"],
-    technologies: [
-      "Next.js",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS",
-      "Supabase",
-      "Supabase Realtime",
-      "PostgreSQL (RLS)",
-      "Stripe Checkout",
-      "Node.js",
-      "Vercel",
-    ],
-    status: "development",
-    featured: false,
-    theme: { accent: "#f26bc9", surface: "#130a1a" },
-    hasVideo: true,
-    demoSeconds: 62,
-    gallery: [
-      { file: "desktop-pedir.jpg", kind: "desktop", caption: "Inicio del pedido en mesa" },
-      { file: "mobile-carta.jpg", kind: "mobile", caption: "Carta de picoteo en móvil" },
-      { file: "desktop-cocteleria.jpg", kind: "desktop", caption: "Carta de coctelería" },
-      { file: "desktop-carta.jpg", kind: "desktop", caption: "Carta con filtros por categoría" },
-      { file: "mobile-cocteleria.jpg", kind: "mobile", caption: "Coctelería en móvil" },
-      { file: "desktop-reservar.jpg", kind: "desktop", caption: "Reservas online" },
-    ],
-  }),
-
-  defineProject({
     slug: "restaurante-la-ofi",
     name: "Restaurante La Ofi",
     client: "Restaurante de menú del día, brasa y tardeo",
@@ -296,7 +236,7 @@ export const PROJECTS: Project[] = [
     ],
     result: [
       "En producción en laofiparke.com.",
-      "Construida sobre nuestra propia base de hostelería, con todos sus datos en un esquema propio y aislado del resto de negocios.",
+      "Construida sobre nuestra plataforma de hostelería, con todos sus datos en un esquema propio y aislado del resto de negocios.",
     ],
     highlights: ["Menú del día desde el panel", "Eventos con lista de apuntados", "Presupuestos de grupos por WhatsApp"],
     services: ["web", "reservas", "crm", "automatizacion", "integraciones", "a-medida"],
@@ -399,9 +339,9 @@ export const PROJECTS: Project[] = [
   }),
 
   defineProject({
-    slug: "amway-barakaldo",
-    name: "Amway Barakaldo",
-    client: "Distribuidor independiente",
+    slug: "nutri-yuly",
+    name: "Nutri Yuly",
+    client: "Distribuidor independiente de Amway",
     sector: "E-commerce",
     sectorKey: "ecommerce",
     location: "Barakaldo, Bizkaia",
@@ -464,18 +404,84 @@ export const PROJECTS: Project[] = [
   }),
 
   defineProject({
-    slug: "reformas-integrales",
-    name: "Reformas integrales",
-    client: "Proyecto propio, en desarrollo",
+    slug: "demo-bar-de-cocteles",
+    name: "Bar de Cócteles",
+    client: "Demo para coctelerías, bares y restaurantes",
+    sector: "Hostelería",
+    sectorKey: "hosteleria",
+    location: "Proyecto demo",
+    year: 2026,
+    tagline: "Pedido en mesa, cocina en tiempo real y cuenta dividida.",
+    shortDescription:
+      "Demo de web y plataforma de pedido en mesa: el cliente pide desde el QR, cocina y barra lo reciben al instante y cada comensal puede pagar su parte.",
+    longDescription:
+      "Así sería la plataforma para una coctelería o un bar de picoteo: mucho más que una web. La carta es el punto de entrada del pedido en mesa, y detrás hay tableros de cocina y barra en tiempo real, plano de salón, reservas, fidelización e impresión automática de comandas. Es una demo completa y funcional, con marca y datos de ejemplo.",
+    challenge: [
+      "Un bar de cócteles con carta amplia necesita que el cliente pueda pedir sin esperar, que cocina y barra reciban cada pedido al instante y que el salón no pierda el control de las mesas.",
+      "En grupos, además, la cuenta compartida es un problema clásico: quién ha pedido qué y cómo paga cada uno.",
+    ],
+    solution: [
+      "Una web pública con identidad propia y una carta que funciona como punto de pedido: cada mesa tiene su QR y el cliente elige si pide con su grupo o por separado, con reparto de cuenta y pago individual.",
+      "En el local, un panel con tableros de cocina y barra que avanzan cada pedido por estación, plano de salón interactivo e impresión automática de comandas en la impresora térmica de cocina.",
+    ],
+    features: [
+      { title: "Pedido en mesa con QR", description: "Carta navegable por categorías con carrito integrado. Cada mesa tiene su propio código." },
+      { title: "Juntos o por separado", description: "El grupo decide si hace un único pedido o si cada comensal pide y paga lo suyo con Stripe." },
+      { title: "Cocina y barra en tiempo real", description: "Cada estación acepta y prepara solo lo suyo. Un pedido mixto no está listo hasta que ambas terminan." },
+      { title: "Impresión de comandas", description: "Servicio propio que envía las comandas a la impresora térmica de cocina sin depender del navegador." },
+      { title: "Plano de salón", description: "Vista interactiva de las mesas con su estado para gestionar el servicio desde la barra." },
+      { title: "Reservas y fidelización", description: "Reservas online, programa de fidelización con premios y gestión de reseñas." },
+      { title: "Informes y ventas", description: "Resumen de ventas, clientes, visitas y registro de errores para el administrador." },
+      { title: "Plataforma multi-negocio", description: "Construida sobre una base de datos compartida y aislada por negocio, reutilizable por otros locales." },
+    ],
+    result: [
+      "Demo funcional en bar-de-cocteles.vercel.app, con la web pública y el panel de gestión completos.",
+      "La misma plataforma es la base de Restaurante La Ofi, en producción, con sus datos en un esquema propio.",
+      "Adaptable a cualquier bar o restaurante: marca, carta, mesas e impresoras propias.",
+    ],
+    highlights: ["Pedido en mesa con QR", "Cocina y barra en tiempo real", "Pago por comensal"],
+    services: ["web", "reservas", "crm", "automatizacion", "integraciones", "a-medida"],
+    technologies: [
+      "Next.js",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "Supabase Realtime",
+      "PostgreSQL (RLS)",
+      "Stripe Checkout",
+      "Node.js",
+      "Vercel",
+    ],
+    status: "demo",
+    productionUrl: "https://bar-de-cocteles.vercel.app",
+    featured: false,
+    theme: { accent: "#f26bc9", surface: "#130a1a" },
+    hasVideo: true,
+    demoSeconds: 62,
+    gallery: [
+      { file: "desktop-pedir.jpg", kind: "desktop", caption: "Inicio del pedido en mesa" },
+      { file: "mobile-carta.jpg", kind: "mobile", caption: "Carta de picoteo en móvil" },
+      { file: "desktop-cocteleria.jpg", kind: "desktop", caption: "Carta de coctelería" },
+      { file: "desktop-carta.jpg", kind: "desktop", caption: "Carta con filtros por categoría" },
+      { file: "mobile-cocteleria.jpg", kind: "mobile", caption: "Coctelería en móvil" },
+      { file: "desktop-reservar.jpg", kind: "desktop", caption: "Reservas online" },
+    ],
+  }),
+
+  defineProject({
+    slug: "demo-reformas-integrales",
+    name: "Reformas Integrales",
+    client: "Demo para empresas de reformas y construcción",
     sector: "Construcción y reformas",
     sectorKey: "reformas",
-    location: "Bizkaia",
+    location: "Proyecto demo",
     year: 2026,
     tagline: "Web corporativa con calculadora de presupuesto y base preparada para IA.",
     shortDescription:
-      "Web corporativa cinematográfica con galería antes/después, calculadora de presupuesto y una arquitectura de agentes lista para conectar IA.",
+      "Demo de web corporativa cinematográfica con galería antes/después, calculadora de presupuesto y una arquitectura de agentes lista para conectar IA.",
     longDescription:
-      "Una empresa de reformas vende confianza y resultados visibles. Construimos una web con vídeo, galería de proyectos con comparador antes/después y una calculadora de presupuesto orientativo. Por dentro, la captación de contactos se organiza en agentes preparados para incorporar IA.",
+      "Así sería la web de una empresa de reformas, que vende confianza y resultados visibles: vídeo, galería de proyectos con comparador antes/después y una calculadora de presupuesto orientativo. Por dentro, la captación de contactos se organiza en agentes preparados para incorporar IA. Es una demo completa, con marca y datos de ejemplo.",
     challenge: [
       "Quien busca una reforma quiere ver trabajos, entender el proceso y hacerse una idea del precio antes de llamar.",
       "Y cada solicitud que llega hay que valorarla, presupuestarla y seguirla.",
@@ -492,8 +498,9 @@ export const PROJECTS: Project[] = [
       { title: "Conversión móvil", description: "Barra de contacto fija en móvil y acceso directo a WhatsApp." },
     ],
     result: [
-      "En desarrollo, como base propia para futuros clientes de reformas: aún sin confirmar con un negocio real.",
+      "Demo funcional con la web completa: calculadora, galería antes/después y captación de solicitudes.",
       "La web ya tiene definidos los puntos de integración para IA: conectar un modelo es un cambio interno en cada agente, no un rediseño.",
+      "Adaptable a cualquier empresa de reformas: marca, servicios, proyectos y precios propios.",
     ],
     highlights: ["Calculadora de presupuesto", "Antes/después interactivo", "Agentes preparados para IA"],
     services: ["web", "seo", "a-medida"],
@@ -507,7 +514,7 @@ export const PROJECTS: Project[] = [
       "Radix UI",
       "Zod",
     ],
-    status: "development",
+    status: "demo",
     featured: false,
     theme: { accent: "#f07a36", surface: "#120c08" },
     hasVideo: true,
@@ -523,8 +530,13 @@ export const PROJECTS: Project[] = [
 
 ];
 
-export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured);
-export const MORE_PROJECTS = PROJECTS.filter((p) => !p.featured);
+export const isDemoProject = (p: Pick<Project, "status">) => p.status === "demo";
+/** Clientes reales con la solución en producción. */
+export const LIVE_PROJECTS = PROJECTS.filter((p) => !isDemoProject(p));
+/** Demos funcionales con marca y datos genéricos. */
+export const SHOWCASE_DEMOS = PROJECTS.filter(isDemoProject);
+export const FEATURED_PROJECTS = LIVE_PROJECTS.filter((p) => p.featured);
+export const MORE_PROJECTS = LIVE_PROJECTS.filter((p) => !p.featured);
 
 export function getProject(slug: string): Project | undefined {
   return PROJECTS.find((p) => p.slug === slug);

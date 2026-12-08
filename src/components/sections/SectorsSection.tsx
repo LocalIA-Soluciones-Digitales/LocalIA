@@ -23,8 +23,8 @@ export function SectorsSection({ index = "07" }: { index?: string }) {
           </div>
           <Reveal className="self-end lg:col-span-4" delay={0.2}>
             <p className="text-base leading-relaxed text-fog-400">
-              Solo mostramos sectores en los que ya tenemos proyectos en producción. Si el tuyo no está, el método es
-              el mismo: entender cómo trabajas antes de construir nada.
+              Solo mostramos sectores en los que ya hemos construido algo: proyectos en producción o demos funcionales.
+              Si el tuyo no está, el método es el mismo: entender cómo trabajas antes de construir nada.
             </p>
           </Reveal>
         </div>

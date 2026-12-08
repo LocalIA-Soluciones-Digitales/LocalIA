@@ -61,7 +61,7 @@ export function Showreel({ items, index = "03" }: { items: ShowreelItem[]; index
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-fog-400">
-            Interfaces reales de proyectos en producción: webs, tiendas, cartas digitales, reservas y flujos de pedido.
+            Interfaces reales de nuestros proyectos en producción y demos: webs, tiendas, cartas digitales, reservas y flujos de pedido.
             {pinned ? " Sigue haciendo scroll." : " Desliza para ver más."}
           </p>
         </div>

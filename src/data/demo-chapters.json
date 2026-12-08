@@ -46,95 +46,6 @@
       "text": "Básculas conectadas · Precios al día · Compras por foto · Stock automático · Tienda y reservas · Portal hostelería · Avisos al móvil · Previsiones"
     }
   ],
-  "plataforma-hosteleria": [
-    {
-      "start": 0,
-      "title": "Escanean. Piden. Pagan.",
-      "text": "Y la cocina ya lo sabe."
-    },
-    {
-      "start": 4.21,
-      "title": "Base propia, en desarrollo",
-      "text": "Hostelería: web propia y una plataforma de pedido en mesa con cocina y barra en tiempo real."
-    },
-    {
-      "start": 10.48,
-      "title": "Pedido en mesa",
-      "text": "Cada mesa, su propia carta. El cliente escanea el QR, ve cada plato con su foto, calorías y alérgenos, y envía el pedido."
-    },
-    {
-      "start": 19.88,
-      "title": "Cocina y barra",
-      "text": "La comanda llega sola a su estación. Cocina ve la comida y barra las bebidas. El pedido está listo cuando las dos terminan."
-    },
-    {
-      "start": 26.67,
-      "title": "Impresión automática",
-      "text": "Aceptas el pedido. Se imprime solo. Cada estación recibe su comanda en su impresora: la comida en cocina, las bebidas en barra."
-    },
-    {
-      "start": 33.47,
-      "title": "Cuenta dividida",
-      "text": "Cada uno paga lo suyo. En grupo, cada comensal paga su parte con tarjeta desde su móvil. Sin cuentas en una servilleta."
-    },
-    {
-      "start": 40.26,
-      "title": "Plano de salón",
-      "text": "Todo el salón, de un vistazo. El local en 3D con cada mesa en su sitio: libre, ocupada, reservada o pagando, en tiempo real."
-    },
-    {
-      "start": 47.57,
-      "title": "Panel administrador",
-      "text": "Tus números, sin pedirlos. Ventas, pedidos, visitas a la web y lo más pedido, al día. Con reservas, reseñas y fidelización."
-    },
-    {
-      "start": 54.37,
-      "title": "Resumen",
-      "text": "Pedido en mesa · Cocina y barra · Comandas impresas · Pago por comensal · Plano de salón · Reservas online · Fidelización · Informes"
-    }
-  ],
-  "amway-barakaldo": [
-    {
-      "start": 0,
-      "title": "Pedido. Aviso. Recogida.",
-      "text": "Todo desde tu móvil."
-    },
-    {
-      "start": 4.21,
-      "title": "Caso real: Amway Barakaldo",
-      "text": "Distribuidor independiente con más de 250 productos. Tienda online, pago con tarjeta y recogida en el local."
-    },
-    {
-      "start": 10.48,
-      "title": "Avisos al instante",
-      "text": "Cada pedido, en tu bolsillo. El panel se instala como app en el móvil y avisa de cada pedido y cada solicitud al momento."
-    },
-    {
-      "start": 17.27,
-      "title": "WhatsApp en un toque",
-      "text": "El mensaje ya está escrito. Confirmar el pedido, avisar de que está listo o recordar la recogida: el texto sale con los datos del pedido."
-    },
-    {
-      "start": 24.07,
-      "title": "Contabilidad",
-      "text": "Sabes lo que ganas de verdad. Ventas, lo que pagas a Amway, comisiones de tarjeta y otros gastos: el beneficio neto sale solo."
-    },
-    {
-      "start": 30.86,
-      "title": "Reseñas de Google",
-      "text": "Más reseñas, sin perseguir a nadie. Pide reseñas a quien ya ha recogido su pedido y responde a las de Google desde el propio panel."
-    },
-    {
-      "start": 37.65,
-      "title": "Anuncios en la web",
-      "text": "Publica un aviso. Se retira solo. Crea avisos y ofertas para la tienda, elige cuándo se muestran y desaparecen al pasar la fecha."
-    },
-    {
-      "start": 44.45,
-      "title": "Resumen",
-      "text": "Tienda online · Pago con tarjeta · Avisos al móvil · WhatsApp · Agenda de recogidas · Contabilidad · Reseñas de Google · Anuncios"
-    }
-  ],
   "electric-instalaciones-electricas": [
     {
       "start": 0,
@@ -175,43 +86,6 @@
       "start": 43.52,
       "title": "Resumen",
       "text": "Diagnóstico guiado · Aviso por WhatsApp · Copia por email · SEO local · Datos estructurados · Medición"
-    }
-  ],
-  "reformas-integrales": [
-    {
-      "start": 0,
-      "title": "¿Cuánto cuesta mi reforma?",
-      "text": "Respuesta en segundos."
-    },
-    {
-      "start": 4.64,
-      "title": "Base propia, en desarrollo",
-      "text": "Reformas integrales en Bizkaia. Web con proyectos antes/después, calculadora de presupuesto y base preparada para IA."
-    },
-    {
-      "start": 11.18,
-      "title": "Calculadora",
-      "text": "Una estimación antes de llamar. Tipo de inmueble, alcance y metros: el cliente ve un rango orientativo al momento y deja sus datos."
-    },
-    {
-      "start": 18.82,
-      "title": "Antes / después",
-      "text": "Los resultados hablan solos. Proyectos filtrables por tipo con comparador deslizante. Confianza antes de la primera visita."
-    },
-    {
-      "start": 25.92,
-      "title": "Solicitudes priorizadas",
-      "text": "Cada solicitud, ya priorizada. La web puntúa cada contacto y explica por qué, para llamar primero a quien tiene prisa."
-    },
-    {
-      "start": 33.56,
-      "title": "Preparada para IA",
-      "text": "Seis agentes, listos para la IA. Cada tarea tiene su agente con lógica propia. Conectar un modelo de IA es un cambio interno, no un rediseño."
-    },
-    {
-      "start": 41.2,
-      "title": "Resumen",
-      "text": "Calculadora · Antes / después · Solicitudes priorizadas · Agentes para IA · SEO local · Contacto móvil"
     }
   ],
   "restaurante-la-ofi": [
@@ -259,6 +133,132 @@
       "start": 54.04,
       "title": "Resumen",
       "text": "Web y carta · Menú del día · Eventos · Pedido en mesa · Cocina y barra · Presupuestos · Salón 2D y 3D · Reservas y caja"
+    }
+  ],
+  "demo-bar-de-cocteles": [
+    {
+      "start": 0,
+      "title": "Escanean. Piden. Pagan.",
+      "text": "Y la cocina ya lo sabe."
+    },
+    {
+      "start": 4.21,
+      "title": "Proyecto demo: Bar de Cócteles",
+      "text": "Así sería para una coctelería: web propia y una plataforma de pedido en mesa con cocina y barra en tiempo real."
+    },
+    {
+      "start": 10.48,
+      "title": "Pedido en mesa",
+      "text": "Cada mesa, su propia carta. El cliente escanea el QR, ve cada plato con su foto, calorías y alérgenos, y envía el pedido."
+    },
+    {
+      "start": 19.88,
+      "title": "Cocina y barra",
+      "text": "La comanda llega sola a su estación. Cocina ve la comida y barra las bebidas. El pedido está listo cuando las dos terminan."
+    },
+    {
+      "start": 26.67,
+      "title": "Impresión automática",
+      "text": "Aceptas el pedido. Se imprime solo. Cada estación recibe su comanda en su impresora: la comida en cocina, las bebidas en barra."
+    },
+    {
+      "start": 33.47,
+      "title": "Cuenta dividida",
+      "text": "Cada uno paga lo suyo. En grupo, cada comensal paga su parte con tarjeta desde su móvil. Sin cuentas en una servilleta."
+    },
+    {
+      "start": 40.26,
+      "title": "Plano de salón",
+      "text": "Todo el salón, de un vistazo. El local en 3D con cada mesa en su sitio: libre, ocupada, reservada o pagando, en tiempo real."
+    },
+    {
+      "start": 47.57,
+      "title": "Panel administrador",
+      "text": "Tus números, sin pedirlos. Ventas, pedidos, visitas a la web y lo más pedido, al día. Con reservas, reseñas y fidelización."
+    },
+    {
+      "start": 54.37,
+      "title": "Resumen",
+      "text": "Pedido en mesa · Cocina y barra · Comandas impresas · Pago por comensal · Plano de salón · Reservas online · Fidelización · Informes"
+    }
+  ],
+  "demo-reformas-integrales": [
+    {
+      "start": 0,
+      "title": "¿Cuánto cuesta mi reforma?",
+      "text": "Respuesta en segundos."
+    },
+    {
+      "start": 4.64,
+      "title": "Proyecto demo: Reformas Integrales",
+      "text": "Así sería para una empresa de reformas: proyectos antes/después, calculadora de presupuesto y base preparada para IA."
+    },
+    {
+      "start": 11.18,
+      "title": "Calculadora",
+      "text": "Una estimación antes de llamar. Tipo de inmueble, alcance y metros: el cliente ve un rango orientativo al momento y deja sus datos."
+    },
+    {
+      "start": 18.82,
+      "title": "Antes / después",
+      "text": "Los resultados hablan solos. Proyectos filtrables por tipo con comparador deslizante. Confianza antes de la primera visita."
+    },
+    {
+      "start": 25.92,
+      "title": "Solicitudes priorizadas",
+      "text": "Cada solicitud, ya priorizada. La web puntúa cada contacto y explica por qué, para llamar primero a quien tiene prisa."
+    },
+    {
+      "start": 33.56,
+      "title": "Preparada para IA",
+      "text": "Seis agentes, listos para la IA. Cada tarea tiene su agente con lógica propia. Conectar un modelo de IA es un cambio interno, no un rediseño."
+    },
+    {
+      "start": 41.2,
+      "title": "Resumen",
+      "text": "Calculadora · Antes / después · Solicitudes priorizadas · Agentes para IA · SEO local · Contacto móvil"
+    }
+  ],
+  "nutri-yuly": [
+    {
+      "start": 0,
+      "title": "Pedido. Aviso. Recogida.",
+      "text": "Todo desde tu móvil."
+    },
+    {
+      "start": 4.21,
+      "title": "Caso real: Nutri Yuly",
+      "text": "Distribuidor independiente con más de 250 productos. Tienda online, pago con tarjeta y recogida en el local."
+    },
+    {
+      "start": 10.48,
+      "title": "Avisos al instante",
+      "text": "Cada pedido, en tu bolsillo. El panel se instala como app en el móvil y avisa de cada pedido y cada solicitud al momento."
+    },
+    {
+      "start": 17.27,
+      "title": "WhatsApp en un toque",
+      "text": "El mensaje ya está escrito. Confirmar el pedido, avisar de que está listo o recordar la recogida: el texto sale con los datos del pedido."
+    },
+    {
+      "start": 24.07,
+      "title": "Contabilidad",
+      "text": "Sabes lo que ganas de verdad. Ventas, lo que pagas a Amway, comisiones de tarjeta y otros gastos: el beneficio neto sale solo."
+    },
+    {
+      "start": 30.86,
+      "title": "Reseñas de Google",
+      "text": "Más reseñas, sin perseguir a nadie. Pide reseñas a quien ya ha recogido su pedido y responde a las de Google desde el propio panel."
+    },
+    {
+      "start": 37.65,
+      "title": "Anuncios en la web",
+      "text": "Publica un aviso. Se retira solo. Crea avisos y ofertas para la tienda, elige cuándo se muestran y desaparecen al pasar la fecha."
+    },
+    {
+      "start": 44.45,
+      "title": "Resumen",
+      "text": "Tienda online · Pago con tarjeta · Avisos al móvil · WhatsApp · Agenda de recogidas · Contabilidad · Reseñas de Google · Anuncios"
     }
   ]
 }

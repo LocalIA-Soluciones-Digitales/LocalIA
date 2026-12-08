@@ -483,7 +483,7 @@ function EcommerceScene({ step }: SceneProps) {
   return (
     <div className="absolute inset-0">
       <Phone className="left-[8%] top-[7%] aspect-[780/1400] w-[30%]">
-        <Image src="/projects/amway-barakaldo/mobile-catalogo.jpg" alt="" fill sizes="180px" className="object-cover object-top" />
+        <Image src="/projects/nutri-yuly/mobile-catalogo.jpg" alt="" fill sizes="180px" className="object-cover object-top" />
         <AnimatePresence>
           {step >= 1 && (
             <m.div

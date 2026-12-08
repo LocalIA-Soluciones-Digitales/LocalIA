@@ -77,8 +77,8 @@ describe("portfolio", () => {
     expect(portfolioStats().projects).toBe(productionProjects().length);
   });
 
-  it("no expone URL de producción para proyectos en desarrollo", () => {
-    for (const p of PROJECTS) if (p.status === "development") expect(p.productionUrl).toBeUndefined();
+  it("las demos no se presentan como clientes destacados en producción", () => {
+    for (const p of PROJECTS) if (p.status === "demo") expect(FEATURED_PROJECTS).not.toContain(p);
   });
 
   it("el showreel incluye piezas de todos los proyectos sin duplicados", () => {

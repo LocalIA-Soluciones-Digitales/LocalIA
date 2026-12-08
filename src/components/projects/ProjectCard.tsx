@@ -15,14 +15,14 @@ export function ProjectCard({ project: p }: { project: Project }) {
       <div className="mt-6 flex items-start justify-between gap-6">
         <div>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-fog-500">
-            {p.sector} · {p.location}
+            {p.sector}{p.status !== "demo" && ` · ${p.location}`}
             {p.demo && (
               <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-fog-100 ring-1 ring-inset ring-white/15">
                 <Play aria-hidden className="size-2.5 fill-current" /> Vídeo
               </span>
             )}
-            {p.status === "development" && (
-              <span className="rounded-full px-2 py-0.5 text-amber-300 ring-1 ring-inset ring-amber-300/30">En desarrollo</span>
+            {p.status === "demo" && (
+              <span className="rounded-full bg-fog-50 px-2 py-0.5 text-ink-950">Demo</span>
             )}
           </p>
           <h3 className="mt-2 text-2xl font-medium tracking-[-0.035em] text-white md:text-[1.7rem]">{p.name}</h3>
