@@ -498,7 +498,7 @@ export const PROJECTS: Project[] = [
       { title: "Conversión móvil", description: "Barra de contacto fija en móvil y acceso directo a WhatsApp." },
     ],
     result: [
-      "Demo funcional con la web completa: calculadora, galería antes/después y captación de solicitudes.",
+      "Demo funcional en reformas-integrales-demo.vercel.app, con la web completa: calculadora, galería antes/después y captación de solicitudes.",
       "La web ya tiene definidos los puntos de integración para IA: conectar un modelo es un cambio interno en cada agente, no un rediseño.",
       "Adaptable a cualquier empresa de reformas: marca, servicios, proyectos y precios propios.",
     ],
@@ -515,6 +515,7 @@ export const PROJECTS: Project[] = [
       "Zod",
     ],
     status: "demo",
+    productionUrl: "https://reformas-integrales-demo.vercel.app",
     featured: false,
     theme: { accent: "#f07a36", surface: "#120c08" },
     hasVideo: true,
